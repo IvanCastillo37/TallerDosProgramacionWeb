@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <table border="1"  height="200px" align="center">
+            <tr>
+                <td colspan="2" align="center">
+                    <a href="index.html">Inicio</a>
+                    <a href="informaciónFamiliar.html">Familia</a>
+                    <a href="informacionMedica.html">Medica</a>
+                </td>
+            </tr>
+            <tr>
+                <th colspan="3">
+                    <h1>Ficha de Inscripción</h1>
+                </th>
+            </tr>
+            <tr>
+                <td >
+                    <label>Primer Nombre</label>
+                    <input type="text" required>
+                </td>
+                <td>
+                    <label>Segundo Nombre</label>
+                    <input type="text">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label>Primer Apellido</label>
+                    <input type="text" required>
+                </td>
+                <td>
+                    <label>Segundo Apellido</label>
+                    <input type="text" required>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label>Fecha de nacimiento: </label>
+                    <input type="date" id="nacimiento" oninput="calcularEdad()" required>
+                </td>
+                <td>
+                    <label>Edad: </label>
+                    <input type="text" oninput="calcularEdad()" id="resultado">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label>Lugar de nacimiento: </label>
+                    <select name="" id="" required>
+                        <option value="">Armenia</option>
+                        <option value="">Calarca</option>
+                        <option value="">Circacia</option>
+                        <option value="">Montenegro</option>
+                        <option value="">Tebaida</option>
+                    </select>
+                </td>
+                <td>
+                    <label>Grado que ingresa</label>
+                    <select name="" id="" required>
+                        <option value="">Pre-jardin</option>
+                        <option value="">Jardin</option>
+                        <option value="">Transición</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label>Seccion</label>
+                    <select name="" id="" required>
+                        <option value="">Mañana</option>
+                        <option value="">Tarde</option>
+                    </select>
+                </td>
+                <td>
+                    <label>Telefono</label>
+                    <input type="number" re>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <label>Domicilio</label>
+                    <input type="text" size="80%" required>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" align="center">
+                    <input type="submit" value="Registrar">
+                </td>
+            </tr>
+        </table>
+        
+    </form>
+
+    <script>
+        function calcularEdad() {
+            let fechaNacimiento = new Date(document.getElementById("nacimiento").value);
+
+            let hoy = new Date();
+
+            let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();
+
+            let mes = hoy.getMonth() - fechaNacimiento.getMonth();
+
+            if(mes < 0 || (mes === 0 && hoy.getDate() < fechaNacimiento.getDate())) {
+                edad--;
+            }
+
+            document.getElementById("resultado").value = edad;
+        }
+    </script>
+</body>
+</html>
